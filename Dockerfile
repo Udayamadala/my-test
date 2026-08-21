@@ -1,7 +1,5 @@
-FROM python:3.11-slim-bookworm
+FROM node:22-alpine3.23
 
-WORKDIR /app
+RUN apk add --no-cache chromium
 
-RUN apt-get update && apt-get install -y \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk info -v | grep -E 'libssl3|libcrypto3|openssl' || true
